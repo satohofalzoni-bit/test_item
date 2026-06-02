@@ -69,3 +69,47 @@ class UploadedImage(models.Model):
             "original_name": self.original_name,
             "uploaded_at": self.uploaded_at.isoformat(),
         }
+
+
+def upload_document_path(instance, filename):
+    ext = os.path.splitext(filename)[1].lower()
+    name = f"{uuid.uuid4().hex}{ext}"
+    return f"documents/{name}"
+
+
+class Document(models.Model):
+    class FileType(models.TextChoices):
+        PDF = "pdf", "PDF"
+        TXT = "txt", "文本"
+        MD = "md", "Markdown"
+        DOCX = "docx", "Word"
+
+    title = models.CharField("文档标题", max_length=255)
+    file = models.FileField("文件", upload_to=upload_document_path)
+    original_name = models.CharField("原始文件名", max_length=255)
+    file_type = models.CharField("文件类型", max_length=10, choices=FileType.choices)
+    file_size = models.PositiveIntegerField("文件大小", default=0)
+    text_content = models.TextField("文本内容", blank=True)
+    uploaded_at = models.DateTimeField("上传时间", auto_now_add=True)
+
+    class Meta:
+        verbose_name = "文档"
+        verbose_name_plural = "文档"
+        ordering = ["-uploaded_at"]
+
+    def __str__(self):
+        return self.title
+
+    def to_dict(self, request, include_content=False):
+        data = {
+            "id": self.pk,
+            "title": self.title,
+            "original_name": self.original_name,
+            "file_type": self.file_type,
+            "file_size": self.file_size,
+            "file_url": request.build_absolute_uri(self.file.url),
+            "uploaded_at": self.uploaded_at.isoformat(),
+        }
+        if include_content:
+            data["text_content"] = self.text_content
+        return data

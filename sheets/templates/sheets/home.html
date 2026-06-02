@@ -1,0 +1,129 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工作台</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>工作台</h1>
+                <nav class="module-nav">
+                    <button id="nav-tables" class="module-btn active" data-module="tables">📋 表格</button>
+                    <button id="nav-documents" class="module-btn" data-module="documents">📚 文档</button>
+                </nav>
+            </div>
+
+            <div id="sidebar-tables" class="sidebar-module">
+                <button id="btn-new-table" class="btn btn-primary btn-block">+ 新建表格</button>
+                <ul id="table-list" class="item-list"></ul>
+            </div>
+
+            <div id="sidebar-documents" class="sidebar-module hidden">
+                <div class="doc-upload-compact" id="doc-upload-compact">
+                    <input type="file" id="doc-input" accept=".pdf,.txt,.md,.docx" hidden>
+                    <button id="btn-upload-doc" class="btn btn-primary btn-block">+ 上传文档</button>
+                    <p class="sidebar-hint">PDF / TXT / MD / DOCX，最大 20MB</p>
+                </div>
+                <ul id="document-list" class="item-list"></ul>
+            </div>
+        </aside>
+
+        <main class="main">
+            <!-- 表格模块 -->
+            <div id="main-tables" class="main-module">
+                <div id="table-empty-state" class="empty-state">
+                    <div class="empty-icon">📋</div>
+                    <h2>还没有表格</h2>
+                    <p>点击左侧「新建表格」开始创建</p>
+                </div>
+
+                <div id="table-editor" class="editor hidden">
+                    <header class="toolbar">
+                        <div class="toolbar-left">
+                            <input type="text" id="table-title" class="table-title-input" placeholder="表格名称">
+                            <span id="row-count" class="meta"></span>
+                        </div>
+                        <div class="toolbar-right">
+                            <button id="btn-images" class="btn">🖼 图片库</button>
+                            <button id="btn-add-row" class="btn">+ 添加行</button>
+                            <button id="btn-add-col" class="btn">+ 添加列</button>
+                            <button id="btn-delete-table" class="btn btn-danger">删除表格</button>
+                        </div>
+                    </header>
+                    <div class="editor-body">
+                        <div class="table-wrapper">
+                            <table id="data-table">
+                                <thead id="table-head"></thead>
+                                <tbody id="table-body"></tbody>
+                            </table>
+                        </div>
+                        <aside id="image-panel" class="image-panel hidden">
+                            <div class="image-panel-header">
+                                <h3>图片库</h3>
+                                <button id="btn-close-images" class="btn-icon" title="关闭">✕</button>
+                            </div>
+                            <div class="upload-zone" id="upload-zone">
+                                <input type="file" id="image-input" accept="image/jpeg,image/png,image/gif,image/webp" multiple hidden>
+                                <p>点击或拖拽图片到此处上传</p>
+                                <p class="upload-hint">支持 JPG / PNG / GIF / WebP，单张最大 5MB</p>
+                            </div>
+                            <p class="image-hint">选中单元格后，点击图片可插入到表格</p>
+                            <div id="image-gallery" class="image-gallery"></div>
+                        </aside>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 文档模块 -->
+            <div id="main-documents" class="main-module hidden">
+                <div id="doc-empty-state" class="empty-state">
+                    <div class="empty-icon">📚</div>
+                    <h2>还没有文档</h2>
+                    <p>点击左侧「上传文档」或拖拽文件到下方区域</p>
+                    <div class="upload-zone upload-zone-large" id="doc-upload-zone">
+                        <p>拖拽文档到此处上传</p>
+                        <p class="upload-hint">支持 PDF、TXT、Markdown、DOCX</p>
+                    </div>
+                </div>
+
+                <div id="doc-reader" class="doc-reader hidden">
+                    <header class="toolbar">
+                        <div class="toolbar-left">
+                            <input type="text" id="doc-title" class="table-title-input" placeholder="文档标题">
+                            <span id="doc-meta" class="meta"></span>
+                        </div>
+                        <div class="toolbar-right">
+                            <a id="doc-download" class="btn" href="#" download>⬇ 下载原文件</a>
+                            <button id="btn-delete-doc" class="btn btn-danger">删除文档</button>
+                        </div>
+                    </header>
+                    <div id="doc-content" class="doc-content"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="modal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-box">
+            <h3 id="modal-title">确认</h3>
+            <p id="modal-message"></p>
+            <div class="modal-actions">
+                <button id="modal-cancel" class="btn">取消</button>
+                <button id="modal-confirm" class="btn btn-danger">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'js/common.js' %}"></script>
+    <script src="{% static 'js/tables.js' %}"></script>
+    <script src="{% static 'js/documents.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
