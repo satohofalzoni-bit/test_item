@@ -1,0 +1,81 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>表格编辑器</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>表格编辑器</h1>
+                <button id="btn-new-table" class="btn btn-primary btn-block" title="新建表格">+ 新建表格</button>
+            </div>
+            <ul id="table-list" class="table-list"></ul>
+        </aside>
+
+        <main class="main">
+            <div id="empty-state" class="empty-state">
+                <div class="empty-icon">📋</div>
+                <h2>还没有表格</h2>
+                <p>点击左侧「新建表格」开始创建</p>
+            </div>
+
+            <div id="editor" class="editor hidden">
+                <header class="toolbar">
+                    <div class="toolbar-left">
+                        <input type="text" id="table-title" class="table-title-input" placeholder="表格名称">
+                        <span id="row-count" class="meta"></span>
+                    </div>
+                    <div class="toolbar-right">
+                        <button id="btn-images" class="btn">🖼 图片库</button>
+                        <button id="btn-add-row" class="btn">+ 添加行</button>
+                        <button id="btn-add-col" class="btn">+ 添加列</button>
+                        <button id="btn-delete-table" class="btn btn-danger">删除表格</button>
+                    </div>
+                </header>
+
+                <div class="editor-body">
+                <div class="table-wrapper">
+                    <table id="data-table">
+                        <thead id="table-head"></thead>
+                        <tbody id="table-body"></tbody>
+                    </table>
+                </div>
+
+                <aside id="image-panel" class="image-panel hidden">
+                    <div class="image-panel-header">
+                        <h3>图片库</h3>
+                        <button id="btn-close-images" class="btn-icon" title="关闭">✕</button>
+                    </div>
+                    <div class="upload-zone" id="upload-zone">
+                        <input type="file" id="image-input" accept="image/jpeg,image/png,image/gif,image/webp" multiple hidden>
+                        <p>点击或拖拽图片到此处上传</p>
+                        <p class="upload-hint">支持 JPG / PNG / GIF / WebP，单张最大 5MB</p>
+                    </div>
+                    <p id="image-hint" class="image-hint">选中单元格后，点击图片可插入到表格</p>
+                    <div id="image-gallery" class="image-gallery"></div>
+                </aside>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="modal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-box">
+            <h3 id="modal-title">确认</h3>
+            <p id="modal-message"></p>
+            <div class="modal-actions">
+                <button id="modal-cancel" class="btn">取消</button>
+                <button id="modal-confirm" class="btn btn-danger">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>
